@@ -100,6 +100,24 @@ class AristonWaterHeater(AristonEntity, WaterHeaterEntity):
         """Return the unit of measurement."""
         return self.device.water_heater_temperature_unit
 
+    # Backward compatibility with Home Assistant < 2026.11, which only reads
+    # the non-native property names. On 2026.11+, when an entity provides
+    # both, the native_* members take precedence without deprecation warning.
+    @property
+    def temperature_unit(self) -> str:
+        """Return the unit of measurement (HA < 2026.11)."""
+        return self.native_temperature_unit
+
+    @property
+    def current_temperature(self) -> float:
+        """Return the current temperature (HA < 2026.11)."""
+        return self.native_current_temperature
+
+    @property
+    def target_temperature(self) -> float:
+        """Return the target temperature (HA < 2026.11)."""
+        return self.native_target_temperature
+
     @property
     def supported_features(self) -> int:
         """Return the supported features for this device integration."""
@@ -136,12 +154,14 @@ class AristonWaterHeater(AristonEntity, WaterHeaterEntity):
             self.name,
         )
 
-        await self.device.async_set_water_heater_temperature(temperature)
+        await self.coordinator.async_set_water_heater_value("temperature", temperature)
         await async_refresh_after_set(self)
 
     async def async_set_operation_mode(self, operation_mode):
         """Set operation mode."""
-        await self.device.async_set_water_heater_operation_mode(operation_mode)
+        await self.coordinator.async_set_water_heater_value(
+            "operation_mode", operation_mode
+        )
         await async_refresh_after_set(self)
 
     async def async_turn_off(self, **kwargs) -> None:

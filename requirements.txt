@@ -1,2 +1,2 @@
-ariston @ git+https://github.com/JNP2020/python-ariston-api.git@v0.19.15.post1
+ariston @ git+https://github.com/JNP2020/python-ariston-api.git@v0.19.27.post1
 homeassistant>=2026.11.1

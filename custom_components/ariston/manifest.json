@@ -1,6 +1,7 @@
 {
   "domain": "ariston",
   "name": "Ariston",
+  "after_dependencies": ["recorder"],
   "categories": ["climate.thermostats_heating", "climate.water_heaters"],
   "codeowners": ["@fustom"],
   "config_flow": true,
@@ -10,8 +11,8 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/fustom/ariston-remotethermo-home-assistant-v3/issues",
   "loggers": ["ariston"],
-  "requirements": ["ariston @ git+https://github.com/JNP2020/python-ariston-api.git@v0.19.15.post1"],
+  "requirements": ["ariston @ git+https://github.com/JNP2020/python-ariston-api.git@v0.19.27.post1"],
   "ssdp": [],
-  "version": "0.20.6",
+  "version": "0.20.21",
   "zeroconf": []
 }
